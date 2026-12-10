@@ -1,0 +1,104 @@
+#cookie-consent-banner {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.97);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+#cookie-consent-banner[data-open="true"] {
+  display: flex;
+}
+
+#cookie-consent-banner p {
+  flex: 1;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+#cookie-consent-banner p a {
+  color: #00f0ff;
+  text-decoration: underline;
+}
+
+.cookie-consent-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cookie-consent-actions button,
+#cookie-consent-close {
+  box-sizing: border-box;
+  width: 92px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(15, 23, 36, 0.95);
+  color: #fff;
+  font: 600 0.78rem "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.cookie-consent-actions button[data-action="accept"] {
+  background: #0066ff;
+  border-color: #0066ff;
+}
+
+#cookie-consent-close {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(15, 23, 36, 0.95);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 24px;
+}
+
+#cookie-consent-close:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+.cookie-manage-link {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  #cookie-consent-banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .cookie-consent-actions {
+    width: 100%;
+  }
+  .cookie-consent-actions button {
+    flex: 1;
+  }
+}
