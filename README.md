@@ -29,12 +29,12 @@ Il passaggio a **server dedicato e dominio personalizzato** è previsto nelle pr
 
 ### **Configurazione Google AdSense**
 
-Il sito è statico e pubblicato da GitHub Pages: gli asset e il file `ads.txt` devono rimanere nella radice del sito e usare percorsi relativi. `ads.txt` autorizza il publisher `pub-4680780116594133`; la home include il meta tag di verifica AdSense e lo script carica Auto ads solo dopo il consenso.
+Il sito è statico e pubblicato da GitHub Pages: gli asset e il file `ads.txt` devono rimanere nella radice del sito e usare percorsi relativi. `ads.txt` autorizza il publisher `pub-4680780116594133`; la home include il meta tag di verifica AdSense e un'unità Display responsive (slot `5654948940`). L'unità viene inizializzata solo dopo il consenso.
 
 Prima di aspettarsi annunci visibili:
 
 1. In AdSense aggiungere `https://m-inc-01.github.io/` come sito, verificare la proprietà tramite il meta tag pubblicato e inviare il sito a revisione. Gli annunci vengono serviti solo se lo stato del sito è **Pronto** e l'account è attivo.
-2. Nella sezione **Annunci** attivare **Annunci automatici (Auto ads)** per questo sito e salvare le impostazioni. Il codice in questo repository non usa unità manuali, quindi non serve un `data-ad-slot`.
+2. Verificare che l'unità Display con slot `5654948940` sia attiva nell'account AdSense. Auto ads è un'opzione separata e può essere attivata nelle impostazioni Annunci se desiderata.
 3. In **Privacy e messaggi** configurare e pubblicare il messaggio relativo alle normative europee e scegliere la CMP appropriata. Il codice richiede annunci non personalizzati; per annunci personalizzati in EEA/Regno Unito/Svizzera è necessaria una CMP certificata Google integrata con TCF IAB.
 4. Verificare che `https://m-inc-01.github.io/ads.txt` risponda con il publisher ID sopra indicato e che il dominio, le impostazioni e i report non segnalino errori.
 

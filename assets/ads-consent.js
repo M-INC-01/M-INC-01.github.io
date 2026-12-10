@@ -3,17 +3,27 @@
 
   var KEY = "minc_cookie_consent";
 
+  function initializeAdUnits() {
+    document.querySelectorAll(".adsbygoogle:not([data-minc-initialized])").forEach(function (slot) {
+      var placement = slot.closest("[data-ad-placement]");
+      if (placement) placement.hidden = false;
+      slot.dataset.mincInitialized = "true";
+      window.adsbygoogle.push({});
+    });
+  }
+
   function loadAdSense() {
-    if (!document.querySelector('script[data-minc-ads="adsense"]')) {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.requestNonPersonalizedAds = 1;
-      var script = document.createElement("script");
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.dataset.mincAds = "adsense";
-      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4680780116594133";
-      document.head.appendChild(script);
-    }
+    if (document.querySelector('script[data-minc-ads="adsense"]')) return;
+
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adsbygoogle.requestNonPersonalizedAds = 1;
+    var script = document.createElement("script");
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.dataset.mincAds = "adsense";
+    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4680780116594133";
+    script.addEventListener("load", initializeAdUnits, { once: true });
+    document.head.appendChild(script);
   }
 
   function openBanner() {
